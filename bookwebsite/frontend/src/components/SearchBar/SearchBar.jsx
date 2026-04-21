@@ -16,16 +16,16 @@ export default function SearchBar({ onSearch }) {
         placeholder="Search..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="p-2 rounded-lg focus:outline-none  border-none"
+        className="p-2 rounded-lg border w-full"
       />
+
       <button
+        type="button"
         onClick={handleSearch}
-        className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition"
+        className="px-4 py-2 bg-blue-500 text-white rounded-lg"
       >
         Search
       </button>
     </div>
   );
 }
-
-

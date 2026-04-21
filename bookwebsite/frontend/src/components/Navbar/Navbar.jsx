@@ -1,109 +1,146 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { FaGripLines } from "react-icons/fa6";
 import SearchBar from "../SearchBar/SearchBar";
 
 const Navbar = () => {
+  const navigate = useNavigate();
+  const token = localStorage.getItem("token");
+
   const links = [
     { title: "Home", path: "/" },
     { title: "All Books", path: "/all-books" },
     { title: "Categories", path: "/categories" },
     { title: "Cart", path: "/cart" },
-    { title: "Profile", path: "/profile" },
   ];
 
   const [mobileNav, setMobileNav] = useState(false);
+  const [showDropdown, setShowDropdown] = useState(false);
+
+  // 🔥 SEARCH FUNCTION (NEW)
+  const handleSearch = (query) => {
+    if (!query) return;
+    navigate(`/search?q=${query}`);
+  };
+
+  // 🔥 close dropdown on outside click
+  useEffect(() => {
+    const handleClick = () => setShowDropdown(false);
+    document.addEventListener("click", handleClick);
+    return () => document.removeEventListener("click", handleClick);
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    navigate("/login");
+    window.location.reload();
+  };
 
   return (
     <>
-      {/* Navbar */}
-      <nav className="relative z-50 flex bg-yellow-50 text-blue-500 px-4 py-2 items-center justify-between shadow-md">
-        {/* Logo */}
-        <div className="flex items-center">
-          <img className="h-10 me-4" src="bookwebsite/logo.png" alt="logo" />
-          <h1 className="text-xl md:text-2xl font-semibold">FlipNext</h1>
-        </div>
+      <nav className="flex bg-yellow-50 px-4 py-2 justify-between items-center shadow-md">
 
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-4">
+        {/* Logo */}
+        <h1 className="text-xl font-bold">FlipNext</h1>
+
+        {/* Links */}
+        <div className="hidden md:flex gap-4">
           {links.map((item, i) => (
-            <Link
-              to={item.path}
-              className="hover:text-blue-700 transition-all duration-300 text-base md:text-lg"
-              key={i}
-            >
+            <Link key={i} to={item.path}>
               {item.title}
             </Link>
           ))}
         </div>
-      <SearchBar/>
-        {/* Desktop Buttons */}
-        <div className="hidden md:flex gap-4">
-          <Link
-            to="/LogIn"
-            className="px-4 md:px-6 py-2 text-sm md:text-lg border-2 border-blue-500 text-blue-500 rounded hover:bg-blue-500 hover:text-white transition-all duration-300"
-          >
-            Log In
-          </Link>
-          <Link
-            to="/SignUp"
-            className="px-4 md:px-6 py-2 bg-blue-500 text-white rounded hover:bg-white hover:text-blue-500 border border-blue-500 transition-all duration-300"
-          >
-            Sign Up
-          </Link>
+
+        {/* 🔥 UPDATED HERE */}
+        <SearchBar onSearch={handleSearch} />
+
+        {/* Right side */}
+        <div className="hidden md:flex gap-4 items-center">
+
+          {!token ? (
+            <>
+              <Link to="/login" className="border px-4 py-2 rounded">
+                Log In
+              </Link>
+              <Link to="/signup" className="bg-blue-500 text-white px-4 py-2 rounded">
+                Sign Up
+              </Link>
+            </>
+          ) : (
+            <div
+              className="relative"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowDropdown(!showDropdown);
+                }}
+                className="bg-blue-500 text-white px-4 py-2 rounded"
+              >
+                👤 Profile
+              </button>
+
+              {showDropdown && (
+                <div className="absolute right-0 mt-2 w-40 bg-white shadow rounded">
+
+                  <button
+                    onClick={() => {
+                      setShowDropdown(false);
+                      navigate("/profile");
+                    }}
+                    className="block w-full text-left px-4 py-2 hover:bg-gray-100"
+                  >
+                    My Account
+                  </button>
+
+                  <button
+                    onClick={handleLogout}
+                    className="block w-full text-left px-4 py-2 hover:bg-gray-100"
+                  >
+                    Logout
+                  </button>
+
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile */}
         <button
-          className="md:hidden text-black text-2xl hover:text-blue-400"
+          className="md:hidden"
           onClick={() => setMobileNav(!mobileNav)}
         >
           <FaGripLines />
         </button>
       </nav>
 
-      {/* Mobile Menu */}
-      <div
-        className={`fixed top-0 left-0 w-full h-full bg-blue-500 z-40 flex flex-col items-center justify-center transform ${
-          mobileNav ? "translate-x-0" : "-translate-x-full"
-        } transition-transform duration-300 ease-in-out`}
-      >
-        {links.map((item, i) => (
-          <Link
-            to={item.path}
-            className="text-white text-xl font-semibold hover:text-yellow-300 mb-6 transition-all duration-300"
-            key={i}
-            onClick={() => setMobileNav(false)}
-          >
-            {item.title}
-          </Link>
-        ))}
-        <Link
-          to="/LogIn"
-          className="px-6 py-2 mb-4 text-lg border-2 border-white text-white rounded hover:bg-white hover:text-blue-500 transition-all duration-300"
-          onClick={() => setMobileNav(false)}
-        >
-          Log In
-        </Link>
-        <Link
-          to="/SignUp"
-          className="px-6 py-2 bg-white text-blue-500 rounded hover:bg-blue-500 hover:text-white border border-white transition-all duration-300"
-          onClick={() => setMobileNav(false)}
-        >
-          Sign Up
-        </Link>
-        <button
-          className="absolute top-6 right-6 text-white text-3xl"
-          onClick={() => setMobileNav(false)}
-        >
-          ✕
-        </button>
-      </div>
+      {/* Mobile menu */}
+      {mobileNav && (
+        <div className="bg-blue-500 text-white p-4 flex flex-col gap-4">
+          {links.map((item, i) => (
+            <Link key={i} to={item.path}>
+              {item.title}
+            </Link>
+          ))}
+
+          {!token ? (
+            <>
+              <Link to="/login">Login</Link>
+              <Link to="/signup">Signup</Link>
+            </>
+          ) : (
+            <>
+              <Link to="/profile">My Account</Link>
+              <button onClick={handleLogout}>Logout</button>
+            </>
+          )}
+        </div>
+      )}
     </>
   );
 };
 
 export default Navbar;
-
-
-

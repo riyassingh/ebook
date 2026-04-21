@@ -4,24 +4,29 @@ import books from "../../assets/books.json";
 
 const Hero = () => {
   return (
-    <div className="h-screen md:h-[75vh] flex flex-col md:flex-row-reverse items-center justify-between px-6 md:px-10 relative">
+    <div className="flex flex-col items-center px-6 md:px-10 py-10">
       
-      {/* Animation Section */}
-      <div className="w-full md:w-1/2 flex justify-center mb-8 md:mb-0">
-        <div className="w-full max-w-xs md:max-w-md">
-          <Lottie animationData={books} loop={true} autoPlay={true} />
+      {/* Top Section */}
+      <div className="w-full flex flex-col md:flex-row-reverse items-center justify-between">
+        
+        {/* Animation */}
+        <div className="w-full md:w-1/2 flex justify-center mb-8 md:mb-0">
+          <div className="w-full max-w-xs md:max-w-md">
+            <Lottie animationData={books} loop autoPlay />
+          </div>
         </div>
-      </div>
 
-      {/* Text Section */}
-      <div className="w-full md:w-1/2 flex flex-col items-center md:items-start justify-center">
-        <h1 className="text-3xl md:text-5xl lg:text-6xl font-semibold text-blue-500 text-center md:text-left mb-6">
-          "From Classics to Bestsellers – <br /> Your Ultimate eBook Destination!"
-        </h1>
-        <div className="mt-4">
-          <button className="text-blue-800 text-lg md:text-xl lg:text-2xl font-semibold border border-red-500 px-8 py-2 md:px-10 md:py-3 hover:bg-red-500 hover:text-white rounded-full">
-            Discover Books
-          </button>
+        {/* Text Only */}
+        <div className="w-full md:w-1/2 flex flex-col items-center md:items-start">
+          
+          <h1 className="text-3xl md:text-5xl font-semibold text-blue-500 mb-6 text-center md:text-left">
+            "From Classics to Bestsellers – Your Ultimate eBook Destination!"
+          </h1>
+
+          <p className="text-gray-600 text-center md:text-left">
+            Discover thousands of books, explore new genres, and enjoy reading anytime, anywhere 📚
+          </p>
+
         </div>
       </div>
 
@@ -30,9 +35,3 @@ const Hero = () => {
 };
 
 export default Hero;
-
-
-
-
-
-

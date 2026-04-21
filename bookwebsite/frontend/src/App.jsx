@@ -1,5 +1,6 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
+import Search from "./pages/Search";
 
 import Home from "./pages/Home";
 import AllBooks from "./pages/AllBooks";
@@ -24,14 +25,18 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/all-books" element={<AllBooks />} />
-        <Route path="/books/:id" element={<BookDetails />} /> {/* ✅ New route */}
+        <Route path="/books/:id" element={<BookDetails />} /> 
         <Route path="/signup" element={<SignUp />} />
         <Route path="/login" element={<LogIn />} />
         <Route path="/categories" element={<Categories />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/search" element={<Search />} />
+
         <Route path="/profile" element={<Profile />} />
         <Route path="/blogs" element={<Blogs />} />
         <Route path="/blogs/:id" element={<BlogDetail />} />
+            <Route path="/profile" element={<Profile />} />
+
       </Routes>
 
       <Footer />
